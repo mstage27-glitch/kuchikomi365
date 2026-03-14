@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>口コミ365 奈良｜Googleマップ無料現状診断</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#C9A84C;--gold-light:#F0D080;--gold-pale:#FDF6E3;
+  --dark:#1A1A2E;--navy:#0F3460;--navy2:#16213E;
+  --red:#E63946;--green:#2D6A4F;--green2:#40916C;
+  --orange:#F4631E;--bg:#F8F4EE;--white:#fff;
+  --cyan:#7EE8FA;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--dark);background:var(--bg);overflow-x:hidden;}
+
+/* ========== HERO ========== */
+.hero{
+  background:linear-gradient(135deg,#1A1A2E 0%,#0F3460 60%,#16213E 100%);
+  position:relative;overflow:hidden;padding:0;
+}
+.hero-noise{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.4;pointer-events:none;
+}
+.hero-glow{
+  position:absolute;top:-100px;right:-100px;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(201,168,76,0.18) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;bottom:-80px;left:-80px;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(126,232,250,0.08) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-inner{
+  max-width:1100px;margin:0 auto;padding:70px 40px 60px;
+  display:grid;grid-template-columns:1fr 420px;gap:50px;align-items:center;
+  position:relative;z-index:1;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);
+  border-radius:30px;padding:6px 16px;margin-bottom:22px;
+  font-size:12px;font-weight:700;color:var(--gold-light);letter-spacing:0.1em;
+}
+.hero-badge .dot{width:8px;height:8px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.3);}}
+.hero h1{
+  font-family:'Noto Serif JP',serif;
+  font-size:clamp(28px,4vw,46px);font-weight:900;
+  line-height:1.25;color:white;margin-bottom:16px;
+}
+.hero h1 .hl{
+  background:linear-gradient(90deg,#F0D080,#C9A84C,#F0D080);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  display:block;
+}
+.hero-sub{
+  font-size:15px;color:rgba(255,255,255,0.72);line-height:1.75;margin-bottom:28px;
+}
+.hero-sub strong{color:var(--cyan);font-weight:700;}
+.hero-stats{
+  display:flex;gap:24px;margin-bottom:32px;flex-wrap:wrap;
+}
+.hstat{text-align:center;}
+.hstat .num{
+  font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;
+  color:var(--gold-light);line-height:1;
+}
+.hstat .unit{font-size:14px;color:var(--gold);}
+.hstat .lbl{font-size:10px;color:rgba(255,255,255,0.55);margin-top:2px;letter-spacing:0.05em;}
+.hstat-divider{width:1px;background:rgba(255,255,255,0.15);align-self:stretch;}
+.hero-cta-group{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--red),#C1121F);
+  color:white;font-weight:900;font-size:15px;
+  padding:16px 28px;border-radius:8px;text-decoration:none;
+  box-shadow:0 8px 30px rgba(230,57,70,0.4);
+  transition:all .25s;border:none;cursor:pointer;
+  font-family:'Noto Sans JP',sans-serif;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(230,57,70,0.55);}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.3);
+  color:white;font-weight:700;font-size:14px;
+  padding:16px 24px;border-radius:8px;text-decoration:none;
+  transition:all .25s;cursor:pointer;font-family:'Noto Sans JP',sans-serif;
+}
+.btn-secondary:hover{background:rgba(255,255,255,0.15);}
+
+/* Hero Card */
+.hero-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(201,168,76,0.3);
+  border-radius:16px;padding:28px 24px;
+  backdrop-filter:blur(10px);
+}
+.hero-card .card-title{
+  font-size:11px;font-weight:700;color:var(--gold);
+  letter-spacing:0.12em;margin-bottom:16px;text-align:center;
+}
+.hero-card .free-badge{
+  background:linear-gradient(135deg,var(--red),#C1121F);
+  color:white;font-size:22px;font-weight:900;
+  text-align:center;padding:12px;border-radius:10px;margin-bottom:16px;
+  font-family:'Noto Serif JP',serif;
+}
+.hero-card ul{list-style:none;margin-bottom:20px;}
+.hero-card ul li{
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:13px;color:rgba(255,255,255,0.82);
+  padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.07);
+  line-height:1.5;
+}
+.hero-card ul li:last-child{border-bottom:none;}
+.hero-card ul li .chk{color:var(--green2);font-size:15px;flex-shrink:0;margin-top:1px;}
+.hero-card .qr-row{display:flex;align-items:center;gap:14px;}
+.hero-card .qr-img{width:72px;height:72px;border-radius:8px;flex-shrink:0;}
+.hero-card .qr-txt{font-size:11px;color:rgba(255,255,255,0.65);line-height:1.6;}
+.hero-card .qr-txt strong{color:var(--gold-light);font-size:13px;display:block;margin-bottom:3px;}
+
+/* ========== PROBLEM SECTION ========== */
+.problem{background:white;padding:64px 40px;}
+.section-inner{max-width:1100px;margin:0 auto;}
+.section-eyebrow{
+  font-size:11px;font-weight:700;color:var(--gold);
+  letter-spacing:0.15em;margin-bottom:10px;text-align:center;
+}
+.section-title{
+  font-family:'Noto Serif JP',serif;font-size:clamp(22px,3vw,34px);font-weight:900;
+  text-align:center;line-height:1.4;margin-bottom:40px;color:var(--dark);
+}
+.section-title .hl{color:var(--red);}
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.problem-card{
+  background:var(--bg);border-radius:12px;padding:24px 20px;
+  border-left:4px solid var(--red);
+}
+.problem-card .p-icon{font-size:28px;margin-bottom:10px;}
+.problem-card .p-title{font-size:15px;font-weight:900;color:var(--dark);margin-bottom:8px;}
+.problem-card .p-desc{font-size:13px;color:#555;line-height:1.7;}
+
+/* ========== WHY ========== */
+.why{background:var(--bg);padding:64px 40px;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:0;}
+.why-card{
+  background:white;border-radius:12px;padding:24px 20px;
+  border-top:3px solid var(--gold);
+  box-shadow:0 2px 16px rgba(0,0,0,0.06);
+  transition:transform .2s;
+}
+.why-card:hover{transform:translateY(-3px);}
+.why-card .w-num{
+  font-family:'Oswald',sans-serif;font-size:36px;font-weight:700;
+  color:var(--gold-light);line-height:1;margin-bottom:8px;
+  opacity:0.6;
+}
+.why-card .w-icon{font-size:26px;margin-bottom:10px;}
+.why-card .w-title{font-size:15px;font-weight:900;color:var(--navy);margin-bottom:8px;}
+.why-card .w-desc{font-size:12.5px;color:#555;line-height:1.7;}
+.why-card .w-desc strong{color:var(--navy);}
+
+/* ========== CASES ========== */
+.cases{background:white;padding:64px 40px;}
+.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.case-card{
+  background:var(--bg);border-radius:10px;padding:18px 16px;
+  border-top:3px solid var(--navy);
+}
+.case-industry{
+  font-size:10px;font-weight:700;color:var(--gold);
+  letter-spacing:0.1em;margin-bottom:4px;
+}
+.case-name{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px;line-height:1.4;}
+.case-metrics{display:flex;flex-direction:column;gap:5px;}
+.case-metric{display:flex;align-items:center;gap:6px;font-size:11.5px;}
+.case-metric .cb{
+  background:var(--navy);color:white;font-size:9px;font-weight:700;
+  padding:1px 6px;border-radius:3px;white-space:nowrap;flex-shrink:0;
+}
+.case-metric .cv{color:#444;}
+.case-metric .arr{color:var(--green2);font-weight:900;}
+
+/* ========== APPEAL ========== */
+.appeal{
+  background:linear-gradient(135deg,#1A1A2E 0%,#0F3460 100%);
+  padding:64px 40px;position:relative;overflow:hidden;
+}
+.appeal::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(201,168,76,0.12) 0%,transparent 65%);
+  pointer-events:none;
+}
+.appeal .section-eyebrow{color:var(--gold);}
+.appeal .section-title{color:white;}
+.appeal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.appeal-card{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(201,168,76,0.25);
+  border-radius:12px;padding:24px 20px;
+}
+.appeal-card .a-icon{font-size:32px;text-align:center;margin-bottom:12px;}
+.appeal-card .a-title{
+  font-size:14px;font-weight:900;color:var(--gold-light);
+  text-align:center;margin-bottom:10px;line-height:1.4;
+}
+.appeal-card .a-desc{font-size:12.5px;color:rgba(255,255,255,0.72);line-height:1.75;}
+.appeal-card .a-desc strong{color:var(--cyan);}
+.appeal-tag{
+  display:inline-block;background:rgba(126,232,250,0.15);
+  border:1px solid rgba(126,232,250,0.3);
+  color:var(--cyan);font-size:10px;font-weight:700;
+  padding:3px 10px;border-radius:20px;margin-top:10px;
+}
+
+/* ========== VIDEO ========== */
+.video-sec{background:var(--bg);padding:64px 40px;}
+.video-wrap{
+  max-width:720px;margin:0 auto;
+  border-radius:14px;overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,0.15);
+  position:relative;background:#000;
+}
+.video-wrap iframe{width:100%;aspect-ratio:16/9;border:none;display:block;}
+.video-caption{
+  text-align:center;margin-top:16px;
+  font-size:13px;color:#666;
+}
+.video-caption strong{color:var(--navy);}
+
+/* ========== PROFILE ========== */
+.profile{background:white;padding:64px 40px;}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.prof-card{
+  border-radius:14px;overflow:hidden;
+  box-shadow:0 4px 24px rgba(0,0,0,0.08);
+}
+.prof-card.local{background:linear-gradient(135deg,#1A1A2E,#0F3460);border:2px solid rgba(201,168,76,0.4);}
+.prof-card.company{background:white;border:2px solid #EEE;}
+.prof-inner{display:flex;align-items:center;gap:20px;padding:24px 22px;}
+.prof-photo{
+  width:90px;height:90px;border-radius:50%;object-fit:cover;
+  object-position:center top;flex-shrink:0;
+}
+.prof-card.local .prof-photo{border:3px solid var(--gold);}
+.prof-card.company .prof-photo{border:3px solid var(--orange);}
+.prof-text .role{font-size:10px;font-weight:700;letter-spacing:0.1em;margin-bottom:4px;}
+.prof-card.local .role{color:var(--gold);}
+.prof-card.company .role{color:var(--orange);}
+.prof-text .pname{
+  font-family:'Noto Serif JP',serif;font-size:22px;font-weight:900;
+  line-height:1.2;margin-bottom:6px;
+}
+.prof-card.local .pname{color:white;}
+.prof-card.company .pname{color:var(--navy);}
+.prof-text .pdesc{font-size:12px;line-height:1.7;}
+.prof-card.local .pdesc{color:rgba(255,255,255,0.7);}
+.prof-card.company .pdesc{color:#555;}
+.prof-tag{
+  display:inline-block;font-size:11px;font-weight:700;
+  padding:4px 12px;border-radius:20px;margin-top:8px;
+}
+.prof-card.local .prof-tag{background:var(--gold);color:var(--dark);}
+.prof-card.company .prof-tag{background:var(--orange);color:white;}
+
+/* ========== FAQ ========== */
+.faq{background:var(--bg);padding:64px 40px;}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.faq-item{
+  background:white;border-radius:10px;padding:18px 20px;
+  border-left:3px solid var(--gold);
+}
+.faq-q{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:13.5px;font-weight:700;color:var(--navy);
+  margin-bottom:8px;line-height:1.5;
+}
+.faq-q .qb{
+  background:var(--navy);color:white;font-size:11px;font-weight:900;
+  width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+}
+.faq-a{font-size:12.5px;color:#444;line-height:1.7;padding-left:30px;}
+.faq-a .ab{
+  background:var(--green);color:white;font-size:10px;font-weight:900;
+  padding:1px 6px;border-radius:3px;margin-right:5px;
+}
+
+/* ========== FLOW ========== */
+.flow{background:white;padding:64px 40px;}
+.flow-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  position:relative;
+}
+.flow-steps::before{
+  content:'';position:absolute;top:36px;left:12%;right:12%;height:2px;
+  background:linear-gradient(90deg,var(--gold),var(--navy));z-index:0;
+}
+.flow-step{text-align:center;position:relative;z-index:1;padding:0 10px;}
+.flow-num{
+  width:72px;height:72px;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),var(--dark));
+  border:3px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;color:var(--gold-light);
+  margin:0 auto 14px;
+}
+.flow-title{font-size:14px;font-weight:900;color:var(--navy);margin-bottom:6px;}
+.flow-desc{font-size:11.5px;color:#555;line-height:1.6;}
+
+/* ========== CTA SECTION ========== */
+.cta-final{
+  background:linear-gradient(135deg,var(--red),#8B0000);
+  padding:72px 40px;text-align:center;position:relative;overflow:hidden;
+}
+.cta-final::before{
+  content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+  width:600px;height:300px;
+  background:radial-gradient(ellipse,rgba(255,255,255,0.08) 0%,transparent 65%);
+}
+.cta-final .section-eyebrow{color:rgba(255,255,255,0.7);}
+.cta-final .section-title{color:white;margin-bottom:16px;}
+.cta-final .cta-desc{
+  font-size:15px;color:rgba(255,255,255,0.8);margin-bottom:36px;line-height:1.8;
+}
+.cta-box{
+  max-width:600px;margin:0 auto;
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.25);
+  border-radius:16px;padding:28px 32px;
+}
+.cta-box .qr-row{display:flex;align-items:center;gap:20px;justify-content:center;margin-bottom:20px;}
+.cta-box .qr-img{width:90px;height:90px;border-radius:10px;}
+.cta-box .qr-info{text-align:left;}
+.cta-box .qr-info .url-label{font-size:10px;color:rgba(255,255,255,0.6);letter-spacing:0.1em;display:block;margin-bottom:4px;}
+.cta-box .qr-info .url-val{font-size:12px;color:white;font-weight:700;word-break:break-all;margin-bottom:8px;}
+.cta-box .qr-info .line-id{font-size:13px;color:rgba(255,255,255,0.85);}
+.cta-box .qr-info .line-id strong{color:var(--cyan);font-size:16px;}
+.cta-box .btn-primary{font-size:17px;padding:18px 36px;width:100%;justify-content:center;margin-bottom:12px;}
+.cta-note{font-size:11px;color:rgba(255,255,255,0.55);margin-top:10px;}
+
+/* ========== FOOTER ========== */
+footer{
+  background:var(--dark);color:rgba(255,255,255,0.5);
+  padding:28px 40px;display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;font-size:12px;
+}
+footer .f-logo{font-family:'Noto Serif JP',serif;font-size:16px;font-weight:900;color:var(--gold-light);}
+footer a{color:var(--cyan);text-decoration:none;}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;padding:48px 20px 40px;}
+  .hero-card{display:none;}
+  .problem-grid,.why-grid,.cases-grid,.appeal-grid,.profile-grid,.faq-grid{grid-template-columns:1fr;}
+  .flow-steps{grid-template-columns:1fr 1fr;}
+  .flow-steps::before{display:none;}
+  .problem,.why,.cases,.appeal,.video-sec,.profile,.faq,.flow,.cta-final{padding:48px 20px;}
+  footer{flex-direction:column;text-align:center;padding:24px 20px;}
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.hero-left>*{animation:fadeUp .7s both;}
+.hero-left>*:nth-child(1){animation-delay:.1s;}
+.hero-left>*:nth-child(2){animation-delay:.2s;}
+.hero-left>*:nth-child(3){animation-delay:.3s;}
+.hero-left>*:nth-child(4){animation-delay:.4s;}
+.hero-left>*:nth-child(5){animation-delay:.5s;}
+.hero-right{animation:fadeUp .8s .3s both;}
+</style>
+</head>
+<body>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        口コミ365 奈良支社 ｜ MST Consulting 北野 雅夫
+      </div>
+      <h1>
+        Googleマップで<br>
+        <span class="hl">集客できていますか？</span>
+        あなたの店舗の現状、今すぐ無料で診断します。
+      </h1>
+      <p class="hero-sub">
+        全国<strong>6,000店舗以上</strong>が導入。AIが口コミ返信・生成・MEO管理を全自動で行い、<strong>ポータルサイト依存を脱却</strong>して自社集客力を最大化するシステムです。
+      </p>
+      <div class="hero-stats">
+        <div class="hstat">
+          <div class="num">6,000<span class="unit">+</span></div>
+          <div class="lbl">全国導入店舗数</div>
+        </div>
+        <div class="hstat-divider"></div>
+        <div class="hstat">
+          <div class="num">AI<span class="unit">全自動</span></div>
+          <div class="lbl">口コミ・MEO管理</div>
+        </div>
+        <div class="hstat-divider"></div>
+        <div class="hstat">
+          <div class="num">最短<span class="unit">2ヶ月</span></div>
+          <div class="lbl">で検索1位実績あり</div>
+        </div>
+      </div>
+      <div class="hero-cta-group">
+        <a href="#cta" class="btn-primary">🎁 無料現状診断を受ける</a>
+        <a href="#cases" class="btn-secondary">📊 導入事例を見る</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="card-title">✅ 無料診断でわかること</div>
+        <div class="free-badge">完全無料 診断レポート</div>
+        <ul>
+          <li><span class="chk">✓</span> 現在のGoogleマップ口コミ状況・評価分析</li>
+          <li><span class="chk">✓</span> エリア内競合店との検索順位比較</li>
+          <li><span class="chk">✓</span> AIに評価される口コミ品質チェック</li>
+          <li><span class="chk">✓</span> MEO改善の具体的な優先ポイント</li>
+          <li><span class="chk">✓</span> ポータルサイト費用削減の試算</li>
+        </ul>
+        <div class="qr-row">
+          <img src="https://i.ibb.co/xnghKLf/prof-417x600.png" class="qr-img" alt="QR">
+          <div class="qr-txt">
+            <strong>📱 QRで今すぐ申込み</strong>
+            または下記URLから<br>
+            LINE ID: <strong style="color:#7EE8FA;">masasan27</strong> へ<br>
+            お気軽にご連絡ください
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROBLEM ========== -->
+<section class="problem">
+  <div class="section-inner">
+    <div class="section-eyebrow">PROBLEM</div>
+    <h2 class="section-title">こんなお悩み、<span class="hl">ありませんか？</span></h2>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="p-icon">💸</div>
+        <div class="p-title">ポータルサイトの費用が重い</div>
+        <div class="p-desc">ホットペッパー・食べログ・じゃらん等に毎月数万〜数十万円。成果に関係なく固定費がかかり、やめることもできない。</div>
+      </div>
+      <div class="problem-card">
+        <div class="p-icon">⏰</div>
+        <div class="p-title">口コミ対応に追われている</div>
+        <div class="p-desc">毎日の口コミ返信・文章作成に時間を取られ、本業に集中できない。外国語の口コミはそのまま放置してしまっている。</div>
+      </div>
+      <div class="problem-card">
+        <div class="p-icon">📍</div>
+        <div class="p-title">Googleマップで上位に出ない</div>
+        <div class="p-desc">近くにいるお客様が検索しているのに競合店より下位に埋もれている。MEO対策の方法がわからず手が打てない。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHY ========== -->
+<section class="why">
+  <div class="section-inner">
+    <div class="section-eyebrow">WHY KUCHIKOMI 365</div>
+    <h2 class="section-title">口コミ365が選ばれる理由</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="w-num">01</div>
+        <div class="w-icon">🤖</div>
+        <div class="w-title">AIに「好かれる」口コミを自動生成</div>
+        <div class="w-desc">件数だけでなく、<strong>キーワード・文章量・評価バランス</strong>がChatGPT・GeminiなどのAI検索に高く評価される高品質な口コミ文を自動作成。「星5」だけの口コミより、内容豊富な口コミが検索順位に直結します。</div>
+      </div>
+      <div class="why-card">
+        <div class="w-num">02</div>
+        <div class="w-icon">📈</div>
+        <div class="w-title">投稿数を毎月継続して増やす仕組み</div>
+        <div class="w-desc">来店客へのQRコード誘導・アンケートから口コミ投稿を<strong>自動でリクエスト</strong>。一時的な増加ではなく、毎月安定して口コミが積み上がる仕組みを構築。Googleはアクティブな店舗を優遇します。</div>
+      </div>
+      <div class="why-card">
+        <div class="w-num">03</div>
+        <div class="w-icon">📸</div>
+        <div class="w-title">Instagram連携で集客を最大化</div>
+        <div class="w-desc">GoogleマップとInstagramを連動させ、<strong>口コミ・写真投稿・SNS拡散</strong>を一元管理。Google経由とSNS経由の両方から集客チャネルを確保し、相乗効果で露出を最大化します。</div>
+      </div>
+      <div class="why-card">
+        <div class="w-num">04</div>
+        <div class="w-icon">🌍</div>
+        <div class="w-title">多言語対応でインバウンドも逃さない</div>
+        <div class="w-desc">英語・中国語・韓国語・フランス語など多言語の口コミに<strong>AIが自動翻訳・返信</strong>。奈良公園エリアの外国人観光客からの口コミも一元管理でスタッフ負担ゼロ。</div>
+      </div>
+      <div class="why-card">
+        <div class="w-num">05</div>
+        <div class="w-icon">💰</div>
+        <div class="w-title">ポータルサイト費用を大幅削減</div>
+        <div class="w-desc">Googleマップ経由の<strong>自社集客力を育てる</strong>ことで、高額なポータルサイト依存から段階的に脱却。固定費を削減しながら売上を維持・向上させます。</div>
+      </div>
+      <div class="why-card">
+        <div class="w-num">06</div>
+        <div class="w-icon">⚡</div>
+        <div class="w-title">導入・運用の手間がほぼゼロ</div>
+        <div class="w-desc">口コミ返信・文章作成・MEO管理をすべてAIが代行。<strong>スタッフの作業時間を大幅削減</strong>し、本業・接客に集中できる環境を実現します。初期設定は担当者が全サポート。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CASES ========== -->
+<section class="cases" id="cases">
+  <div class="section-inner">
+    <div class="section-eyebrow">CASE STUDIES</div>
+    <h2 class="section-title">業種別 導入実績・成果事例</h2>
+    <div class="cases-grid">
+      <div class="case-card">
+        <div class="case-industry">🍖 飲食店（焼肉・ハラル）</div>
+        <div class="case-name">HALAL WAGYU YAKINIKU RAMEN NARUTO</div>
+        <div class="case-metrics">
+          <div class="case-metric"><span class="cb">導入6ヶ月</span><span class="cv">口コミ <strong>1,854件</strong> 獲得</span></div>
+          <div class="case-metric"><span class="cb">検索順位</span><span class="cv">shibuya halal yakiniku <span class="arr">20位→3位</span></span></div>
+          <div class="case-metric"><span class="cb">来店</span><span class="cv">ルート検索 <strong>4,480回</strong> 達成</span></div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-industry">💆 ヘッドスパサロン</div>
+        <div class="case-name">ReZARD Head Spa（渋谷）</div>
+        <div class="case-metrics">
+          <div class="case-metric"><span class="cb">導入4ヶ月</span><span class="cv">口コミ <strong>78件</strong> 増加</span></div>
+          <div class="case-metric"><span class="cb">検索順位</span><span class="cv">渋谷 ヘッドスパ <span class="arr">圏外→2位</span></span></div>
+          <div class="case-metric"><span class="cb">効果</span><span class="cv">新規来店数が大幅増加</span></div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-industry">🏕️ 宿泊施設（グランピング）</div>
+        <div class="case-name">郷音 -G.O.A.T.- 山梨 グランピング&サウナ</div>
+        <div class="case-metrics">
+          <div class="case-metric"><span class="cb">導入4ヶ月</span><span class="cv">口コミ <strong>82件</strong> 増加</span></div>
+          <div class="case-metric"><span class="cb">検索順位</span><span class="cv">山梨 サウナ <span class="arr">圏外→1位</span></span></div>
+          <div class="case-metric"><span class="cb">効果</span><span class="cv">予約問い合わせが急増</span></div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-industry">💈 マッサージ・リラク</div>
+        <div class="case-name">もみの匠 新宿西口店</div>
+        <div class="case-metrics">
+          <div class="case-metric"><span class="cb">導入2ヶ月</span><span class="cv">口コミ <strong>25件</strong> 増加</span></div>
+          <div class="case-metric"><span class="cb">検索順位</span><span class="cv">新宿駅 マッサージ <span class="arr">圏外→1位</span></span></div>
+          <div class="case-metric"><span class="cb">効果</span><span class="cv">最短2ヶ月で首位獲得</span></div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-industry">🦷 歯科クリニック</div>
+        <div class="case-name">Mori Dental Clinic（表参道）</div>
+        <div class="case-metrics">
+          <div class="case-metric"><span class="cb">導入4ヶ月</span><span class="cv">口コミ <strong>41件</strong> 増加</span></div>
+          <div class="case-metric"><span class="cb">検索順位</span><span class="cv">表参道 歯科 <span class="arr">圏外→12位</span></span></div>
+          <div class="case-metric"><span class="cb">複数KW</span><span class="cv">ホワイトニング・矯正も上位</span></div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-industry">🥩 焼肉レストラン</div>
+        <div class="case-name">六本木 焼肉 Queue 宮</div>
+        <div class="case-metrics">
+          <div class="case-metric"><span class="cb">導入2ヶ月</span><span class="cv">口コミ <strong>40件</strong> 増加</span></div>
+          <div class="case-metric"><span class="cb">検索順位</span><span class="cv">六本木 焼肉 <span class="arr">圏外→4位</span></span></div>
+          <div class="case-metric"><span class="cb">効果</span><span class="cv">予約数・売上が急回復</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== VIDEO ========== -->
+<section class="video-sec">
+  <div class="section-inner">
+    <div class="section-eyebrow">MEDIA</div>
+    <h2 class="section-title">YouTube「令和の虎」に出演</h2>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/Y6vWix1_2SQ" allowfullscreen loading="lazy" title="口コミ365 紹介動画"></iframe>
+    </div>
+    <p class="video-caption">口コミ365の<strong>公式紹介動画</strong>。AIによる口コミ管理・MEO対策・集客効果をわかりやすく解説しています。</p>
+  </div>
+</section>
+
+<!-- ========== PROFILE ========== -->
+<section class="profile">
+  <div class="section-inner">
+    <div class="section-eyebrow">PROFILE</div>
+    <h2 class="section-title">担当者・運営会社のご紹介</h2>
+    <div class="profile-grid">
+      <div class="prof-card local">
+        <div class="prof-inner">
+          <img src="https://i.ibb.co/8nBS5C20/kitano3-DSC-1973.jpg" class="prof-photo" alt="北野雅夫">
+          <div class="prof-text">
+            <div class="role">口コミ365 奈良支社 統括責任者</div>
+            <div class="pname">北野 雅夫</div>
+            <div class="pdesc">MST Consulting 代表。奈良エリアの店舗集客・MEO対策を専門にサポート。地域に密着した丁寧な対応と、導入後のフォローアップが強み。まずはお気軽にLINEでご相談ください。</div>
+            <span class="prof-tag">💬 LINE ID: masasan27</span>
+          </div>
+        </div>
+      </div>
+      <div class="prof-card company">
+        <div class="prof-inner">
+          <img src="https://i.ibb.co/gFLShV1M/QR-404136.png" class="prof-photo" alt="稲葉信">
+          <div class="prof-text">
+            <div class="role">口コミ365（イエロ株式会社）代表取締役</div>
+            <div class="pname">稲葉 信</div>
+            <div class="pdesc">YouTube「令和の虎」出演で話題。全国6,000店舗超の導入実績を持つMEO・AI集客のパイオニア。ChatGPT・Gemini対応のAI口コミシステムを開発・提供。</div>
+            <span class="prof-tag">🎬 令和の虎 出演</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="faq">
+  <div class="section-inner">
+    <div class="section-eyebrow">FAQ</div>
+    <h2 class="section-title">よくあるご質問</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-q"><span class="qb">Q</span>ITが苦手でも使えますか？</div>
+        <div class="faq-a"><span class="ab">A</span>はい。操作はスマホで完結します。導入後のサポートも充実しており、担当者が丁寧にご案内します。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="qb">Q</span>口コミは本当に増えますか？</div>
+        <div class="faq-a"><span class="ab">A</span>AIが来店客へのアンケートから口コミ文を自動生成するため、依頼しなくても自然に増えます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="qb">Q</span>ポータルサイトはすぐ解約できますか？</div>
+        <div class="faq-a"><span class="ab">A</span>まず口コミ365で成果を確認しながら、段階的に移行されるお客様が多いです。焦らず進められます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="qb">Q</span>悪い口コミが増えるのでは？</div>
+        <div class="faq-a"><span class="ab">A</span>ポジティブな口コミが増えることで相対的に評価が上がります。ネガティブ対応もAIがサポート。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="qb">Q</span>費用はどのくらいかかりますか？</div>
+        <div class="faq-a"><span class="ab">A</span>ポータルサイトより大幅に低コストです。まず無料診断で現状をご確認のうえ最適プランをご提案します。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="qb">Q</span>外国語口コミの返信は誰がしますか？</div>
+        <div class="faq-a"><span class="ab">A</span>AIが自動で翻訳・返信します。英語・中国語・韓国語など多言語対応。スタッフの手間はゼロです。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FLOW ========== -->
+<section class="flow">
+  <div class="section-inner">
+    <div class="section-eyebrow">FLOW</div>
+    <h2 class="section-title">ご利用の流れ</h2>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-num">01</div>
+        <div class="flow-title">無料診断申込み</div>
+        <div class="flow-desc">QRコード・URLから申込フォームへ。1分で完了します。</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">02</div>
+        <div class="flow-title">現状診断レポート</div>
+        <div class="flow-desc">口コミ・MEO順位・競合比較を担当者が分析してご提供。</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">03</div>
+        <div class="flow-title">改善策ご提案</div>
+        <div class="flow-desc">LINEにて最適プランをご提案。費用・効果を一緒に確認します。</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">04</div>
+        <div class="flow-title">導入・集客UP</div>
+        <div class="flow-desc">AIが稼働開始。口コミ増加→Googleマップ上位→来店・売上向上。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA FINAL ========== -->
+<section class="cta-final" id="cta">
+  <div class="section-inner">
+    <div class="section-eyebrow">FREE DIAGNOSIS</div>
+    <h2 class="section-title">まずは現状を知ることから。<br>費用は一切かかりません。</h2>
+    <p class="cta-desc">
+      現在の口コミ状況・MEO順位・競合との差を診断レポートとして無料でご提供。<br>
+      「ポータルサイトの費用を削減したい」「口コミ対応の手間を減らしたい」<br>
+      そのお悩み、まず現状把握から一緒に解決します。
+    </p>
+    <div class="cta-box">
+      <div class="qr-row">
+        <img src="https://i.ibb.co/gFLShV1M/QR-404136.png" class="qr-img" alt="QR">
+        <div class="qr-info">
+          <span class="url-label">🔗 無料診断URL</span>
+          <div class="url-val">https://meo-tools.com/users/sign_up?agency=mr5sf5f7</div>
+          <div class="line-id">💬 LINE ID：<strong>masasan27</strong></div>
+        </div>
+      </div>
+      <a href="https://meo-tools.com/users/sign_up?agency=mr5sf5f7" class="btn-primary">🎁 今すぐ無料診断を受ける</a>
+      <div class="cta-note">担当：MST Consulting　口コミ365奈良支社　北野 雅夫</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div>
+    <div class="f-logo">口コミ365 奈良支社</div>
+    <div>MST Consulting ｜ 北野 雅夫 ｜ LINE: masasan27</div>
+  </div>
+  <div style="text-align:right;">
+    <div>© 口コミ365（イエロ株式会社）</div>
+    <div><a href="https://365kuchikomi.com/" target="_blank">https://365kuchikomi.com/</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
